@@ -87,13 +87,13 @@ MailFlow includes a standalone, zero-dependency Fleet Command Center dashboard d
 ```bash
 ./start_backend.sh
 ```
-*API runs at `http://0.0.0.0:8000`.*
+*API runs at `http://localhost:8000`.*
 
 ### 2. Start the SME Admin Dashboard
 ```bash
 ./start_dashboard.sh
 ```
-*Dashboard runs at `http://0.0.0.0:8500` (Open [http://localhost:8500](http://localhost:8500) or `http://<LAN_IP>:8500`).*
+*Dashboard runs at `http://localhost:8500` (Open [http://localhost:8500](http://localhost:8500) or `http://<LAN_IP>:8500`).*
 
 ### 3. Load the Chrome Extension
 1. Open Chrome and navigate to `chrome://extensions/`.

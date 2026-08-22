@@ -8,8 +8,9 @@ import os
 import sys
 import time
 from typing import Dict, List, Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 # Ensure backend directory is in sys.path for direct and modular execution
@@ -36,6 +37,35 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Chrome's Private Network Access: a request from a public HTTPS page
+# (mail.google.com) to a local address (localhost) triggers a preflight that
+# carries the "Access-Control-Request-Private-Network" header. Chrome blocks the
+# request unless the response answers with "Access-Control-Allow-Private-Network:
+# true". The standard CORS middleware does not emit that header, so the browser
+# reports the backend as offline even though it is reachable. This intercepts the
+# preflight and answers it correctly. Added outermost so it runs before CORS.
+@app.middleware("http")
+async def allow_private_network_access(request: Request, call_next):
+    if request.method == "OPTIONS" and request.headers.get(
+        "access-control-request-private-network"
+    ):
+        return Response(
+            status_code=200,
+            headers={
+                "Access-Control-Allow-Origin": request.headers.get("origin", "*"),
+                "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+                "Access-Control-Allow-Headers": request.headers.get(
+                    "access-control-request-headers", "*"
+                ),
+                "Access-Control-Allow-Credentials": "true",
+                "Access-Control-Allow-Private-Network": "true",
+                "Access-Control-Max-Age": "600",
+            },
+        )
+    return await call_next(request)
+
 
 # In-memory scan and threat registry
 SCAN_HISTORY: Dict[str, ThreatRecord] = {}
@@ -144,4 +174,4 @@ async def restore_threat(payload: RestoreRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", port=8000, reload=True)

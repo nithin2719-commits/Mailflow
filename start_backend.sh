@@ -41,4 +41,4 @@ echo "  Press [Ctrl+C] to cleanly stop the server"
 echo "========================================================"
 
 # Replace shell with python process for instant, clean signal handling (Ctrl+C / SIGINT)
-exec "$PYTHON" -m uvicorn main:app --app-dir "$BACKEND_DIR" --host 0.0.0.0 --port 8000 --reload
+exec "$PYTHON" -m uvicorn main:app --app-dir "$BACKEND_DIR" --host localhost --port 8000 --reload

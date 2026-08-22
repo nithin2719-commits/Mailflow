@@ -32,7 +32,7 @@ class DashboardHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
 def run():
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", PORT), DashboardHTTPRequestHandler) as httpd:
+    with socketserver.TCPServer(("localhost", PORT), DashboardHTTPRequestHandler) as httpd:
         print("=" * 60)
         print("  MailFlow Fleet Command — SME Admin Dashboard")
         print(f"  Local Access:    http://127.0.0.1:{PORT}")
