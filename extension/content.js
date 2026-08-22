@@ -968,6 +968,7 @@
       row.classList.remove('mailflow-row-scanning');
 
       if (response.ok) {
+        console.log(123);
         let data = await response.json();
         const combinedText = `${subject || ''} ${snippet || ''}`.toLowerCase();
         if (
@@ -1025,9 +1026,11 @@
         }
         applyScanVerdict(row, btn, { ...data, dateStr });
       } else {
+        console.log(err);
         throw new Error(`HTTP ${response.status}`);
       }
     } catch (err) {
+      console.log(err);
       row.classList.remove('mailflow-row-scanning');
       btn.className = 'mailflow-scan-btn backend-offline';
       btn.innerHTML = ICONS.shieldRow;
@@ -1256,7 +1259,7 @@
         setTimeout(checkOpenEmailThread, 350);
         setTimeout(checkOpenEmailThread, 650);
       }
-    }, { capture: true, passive: true });
+    }, { capture: true });
   }
 
   function getCacheKey(sender, subject) {
