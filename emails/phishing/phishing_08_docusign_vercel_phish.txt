@@ -1,0 +1,18 @@
+From: DocuSign <dse@docusign-notify.net>
+To: accounts@demoorg.in
+Subject: Action required: document waiting for your signature
+Date: Fri, 21 Aug 2026 10:50:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear Customer,
+
+This is a final notice. A document requires your signature to complete the
+transaction and it expires today. Action is required now.
+
+Login to review and sign, and verify your identity to access it:
+https://secure-doc-sign.vercel.app/auth/signin
+
+You must confirm your credentials to open the document. Failure to comply today
+will cancel the transaction.
+
+DocuSign Electronic Signature Service

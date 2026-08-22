@@ -1,0 +1,21 @@
+From: Sharma Traders <billing@sharma-traders.in>
+Reply-To: billing@sharma-traders.in
+To: arun@demoorg.in
+Subject: Invoice INV-2291 for August despatch
+Date: Fri, 21 Aug 2026 09:00:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear madam,
+
+Please find attached invoice INV-2291 towards the August despatch, Rs. 4,20,000 inclusive of GST.
+Payment terms as usual, 15 days from delivery.
+Our bank details remain unchanged as on file:
+Beneficiary: Sharma Traders
+Bank Name: HDFC Bank
+A/c No: XXXX1234
+IFSC: HDFC0000412
+
+Thank you for your business.
+
+Warm regards,
+Sharma Traders

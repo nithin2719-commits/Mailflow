@@ -1,0 +1,16 @@
+From: Tally Solutions <support@tallysolutions.com>
+To: accounts@demoorg.in
+Subject: Your TallyPrime licence renews in 30 days
+Date: Fri, 21 Aug 2026 07:15:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear Customer,
+
+Your annual TallyPrime multi-user licence is due for renewal in 30 days.
+Log in to your account from the official Tally website to renew seamlessly:
+https://tallysolutions.com/renew
+
+Important: Do not share your serial number or activation key with third parties.
+
+Regards,
+Tally Solutions Support

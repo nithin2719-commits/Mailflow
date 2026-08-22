@@ -1,0 +1,14 @@
+From: Nova Packaging <sales@novapack.in>
+To: priya@demoorg.in
+Subject: Quotation revision - final notice before rate change
+Date: Fri, 21 Aug 2026 09:40:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear Sir,
+
+Our raw material pricing will revise starting from the 1st of next month.
+This is the final notice at current pricing rates.
+Please confirm your purchase order before then to lock in the existing rate for your next quarterly supply.
+
+Sincerely,
+Nova Packaging Sales Team

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-view="overview">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailFlow Security Center</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080B10'/%3E%3Cpath d='M6 10h20v13H6z' fill='none' stroke='%23334155' stroke-width='2'/%3E%3Cpath d='M7 11l9 7 9-7' fill='none' stroke='%23334155' stroke-width='2'/%3E%3Ccircle cx='23' cy='22' r='6' fill='%23080B10' stroke='%2334D399' stroke-width='2'/%3E%3Cpath d='m20.5 22 1.9 1.9L26 20.2' fill='none' stroke='%2334D399' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   MAILFLOW SECURITY CENTER
+
+   Three rules this file obeys:
+   1. Colour encodes severity, nothing else. Blue means "interactive".
+   2. Severity is never colour alone — every band carries a bar glyph, so it
+      survives a colourblind viewer and a washed-out projector.
+   3. Density over decoration. 34px rows, 4px radii, hairline borders.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#080B10; --s1:#0D131A; --s2:#111922; --s3:#17212C;
+  --line:#19222D; --line2:#232F3C;
+  --ink:#E4EBF3; --ink2:#9DACBD; --ink3:#6C7A8B; --ink4:#485462;
+
+  --low:#34D399;  --low-bg:#0A241B;
+  --med:#D9A521;  --med-bg:#221B08;
+  --high:#F08A38; --high-bg:#26190A;
+  --crit:#F2564B; --crit-bg:#250F0E;
+  --acc:#5B8CFF;  --acc-bg:#111A2C;
+
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --rail:214px; --row:34px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink4)}
+:focus-visible{outline:1px solid var(--acc);outline-offset:1px;border-radius:2px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+input,textarea{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--line2);
+  border-radius:4px;padding:8px 10px;width:100%;outline:none;resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc)}
+.m{font-family:var(--mono)}
+.lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+
+/* severity: colour AND shape */
+.sev{display:inline-flex;gap:1.5px;align-items:flex-end;height:10px;vertical-align:-1px}
+.sev i{width:2px;background:var(--line2);border-radius:.5px}
+.sev i:nth-child(1){height:4px} .sev i:nth-child(2){height:6px}
+.sev i:nth-child(3){height:8px} .sev i:nth-child(4){height:10px}
+.sev.CRITICAL i,.sev.HIGH i:nth-child(-n+3),.sev.MEDIUM i:nth-child(-n+2),
+.sev.LOW i:nth-child(-n+1){background:currentColor}
+.c-CRITICAL{color:var(--crit)} .c-HIGH{color:var(--high)}
+.c-MEDIUM{color:var(--med)}    .c-LOW{color:var(--low)}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;padding:3px 7px;border-radius:3px;background:var(--s3);color:var(--ink2);white-space:nowrap}
+.tag.CRITICAL{background:var(--crit-bg);color:var(--crit)}
+.tag.HIGH{background:var(--high-bg);color:var(--high)}
+.tag.MEDIUM{background:var(--med-bg);color:var(--med)}
+.tag.LOW{background:var(--low-bg);color:var(--low)}
+.tag.acc{background:var(--acc-bg);color:var(--acc)}
+
+/* ── shell ───────────────────────────────────────────────────────────── */
+#app{display:grid;grid-template-columns:var(--rail) 1fr;height:100vh}
+@media(max-width:900px){#app{grid-template-columns:52px 1fr}
+  aside .org,nav b,.foot span{display:none}nav button{justify-content:center;padding:7px}}
+aside{background:var(--s1);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.brand{display:flex;align-items:center;gap:9px;padding:0 14px;height:48px;border-bottom:1px solid var(--line);flex:none}
+.brand svg{width:21px;height:21px;flex:none}
+.brand h1{font-size:13px;font-weight:600;letter-spacing:.03em}
+.brand h1 em{font-style:normal;color:var(--acc)}
+.org{padding:11px 14px;border-bottom:1px solid var(--line)}
+.org .n{font-size:12.5px;font-weight:600}
+.org .d{font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:2px}
+nav{padding:7px;display:flex;flex-direction:column;gap:1px;flex:1;overflow-y:auto}
+nav button{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:4px;font-size:12.5px;
+  color:var(--ink2);height:29px}
+nav button svg{width:14px;height:14px;flex:none;opacity:.65}
+nav button:hover{background:var(--s2);color:var(--ink)}
+nav button.on{background:var(--s3);color:var(--ink)}
+nav button.on svg{opacity:1;color:var(--acc)}
+nav button .ct{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+nav button .ct.hot{color:var(--crit)}
+.foot{padding:9px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.foot div{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:.04em}
+.led{width:5px;height:5px;border-radius:50%;background:var(--low);flex:none}
+
+main{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;border-bottom:1px solid var(--line);
+  background:var(--s1);flex:none}
+header h2{font-size:13px;font-weight:600}
+header .crumb{font-size:12px;color:var(--ink3)}
+@media(max-width:820px){header .crumb{display:none}}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 10px;border-radius:4px;
+  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.05em;
+  border:1px solid var(--line2);color:var(--ink2);white-space:nowrap;transition:.12s}
+.btn:hover{background:var(--s2);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#04101F;font-weight:600}
+.btn.pri:hover{background:#78A2FF}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.scroll{flex:1;overflow-y:auto}
+.pad{padding:14px}
+.view{display:none}
+.view.on{display:block}
+
+/* ── telemetry ───────────────────────────────────────────────────────── */
+.tele{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);
+  border-radius:5px;background:var(--s1);overflow:hidden}
+.tele > div{padding:11px 14px;border-right:1px solid var(--line)}
+.tele > div:last-child{border-right:none}
+.tele .v{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.15;margin-top:5px;letter-spacing:-.01em}
+.tele .s{font-size:11px;color:var(--ink3);margin-top:3px}
+@media(max-width:700px){.tele>div{border-right:none;border-bottom:1px solid var(--line)}}
+
+.sec{display:flex;align-items:center;gap:9px;margin:18px 0 8px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.sec .r{margin-left:auto;color:var(--ink4);text-transform:none;letter-spacing:.03em}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.panel > h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+  font-weight:500;padding:0 13px;height:31px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.panel > h3 .r{margin-left:auto;color:var(--ink4);text-transform:none;letter-spacing:.03em}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:11px}
+@media(max-width:1080px){.cols{grid-template-columns:1fr}}
+
+/* ── trend chart ─────────────────────────────────────────────────────── */
+.trend{display:flex;align-items:flex-end;gap:8px;height:104px;padding:14px 15px 0}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.tcol .bar{width:100%;max-width:36px;background:var(--acc);border-radius:2px 2px 0 0;min-height:2px;
+  transition:height .5s ease;position:relative}
+.tcol .bar.zero{background:var(--line2)}
+.tcol .n{font-family:var(--mono);font-size:10px;color:var(--ink2)}
+.tdays{display:flex;gap:8px;padding:7px 15px 12px}
+.tdays span{flex:1;text-align:center;font-family:var(--mono);font-size:9px;color:var(--ink4);letter-spacing:.06em}
+
+/* ── distribution ────────────────────────────────────────────────────── */
+.dist{padding:14px 15px}
+.dbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--s3);margin-bottom:13px}
+.dbar i{display:block;height:100%}
+.drow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.drow:last-child{border-bottom:none}
+.drow .nm{flex:1;color:var(--ink2)}
+.drow .ct{font-family:var(--mono);font-weight:600}
+
+/* ── tables ──────────────────────────────────────────────────────────── */
+/* Every table lives in a .tw so a narrow window scrolls the table instead of
+   clipping it — the page body itself must never scroll sideways. */
+.tw{overflow-x:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);
+  font-weight:500;text-align:left;padding:0 13px;height:29px;border-bottom:1px solid var(--line);
+  white-space:nowrap;position:sticky;top:0;background:var(--s1);z-index:1}
+th.srt{cursor:pointer;user-select:none} th.srt:hover{color:var(--ink2)}
+th .i{color:var(--acc);margin-left:3px}
+td{padding:0 13px;height:var(--row);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr[data-ev]{cursor:pointer}
+tbody tr:hover{background:var(--s2)}
+td.n{font-family:var(--mono);font-size:12px}
+td strong{color:var(--ink);font-weight:500}
+td .sub{color:var(--ink4);font-size:11px}
+.empty td{text-align:center;color:var(--ink3);height:58px;font-size:12px}
+.codes{display:inline-flex;gap:4px}
+.codes em{font-family:var(--mono);font-size:9.5px;font-style:normal;color:var(--ink3);
+  background:var(--s3);border-radius:2px;padding:1px 5px}
+.codes em.more{background:none;color:var(--ink4);padding:1px 0}
+
+.filters{display:flex;gap:5px}
+.filters button{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:3px;
+  border:1px solid var(--line2);color:var(--ink3)}
+.filters button.on{background:var(--s3);color:var(--ink);border-color:var(--ink4)}
+
+/* ── campaign row ────────────────────────────────────────────────────── */
+.camp{display:grid;grid-template-columns:22px 1fr 74px 62px 62px;gap:13px;align-items:center;
+  padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.camp:last-child{border-bottom:none}
+.camp:hover{background:var(--s2)}
+.camp .cd{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500}
+.camp .ch{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.camp .cu{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.camp .cu em{font-family:var(--mono);font-size:9.5px;font-style:normal;color:var(--ink3);
+  background:var(--s3);border-radius:2px;padding:1px 6px}
+.camp .cn{text-align:right}
+.camp .cn .v{display:block;font-family:var(--mono);font-size:17px;font-weight:600;line-height:1}
+.camp .cn .lbl{display:block;margin-top:3px;font-size:8.5px}
+
+/* ── drawer ──────────────────────────────────────────────────────────── */
+#drawer{position:fixed;inset:0;z-index:50;background:rgba(6,9,13,.6);display:none}
+#drawer.on{display:block}
+#drawer .box{position:absolute;right:0;top:0;bottom:0;width:min(560px,94vw);background:var(--s1);
+  border-left:1px solid var(--line2);overflow-y:auto;box-shadow:-24px 0 60px -20px #000}
+#drawer .hd{display:flex;align-items:center;gap:10px;padding:0 16px;height:48px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--s1);z-index:2}
+#drawer .hd .x{margin-left:auto;color:var(--ink4);font-size:18px;line-height:1}
+#drawer .in{padding:16px}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:9px 12px;font-size:12.5px}
+.kv dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);padding-top:2px}
+.kv dd{color:var(--ink)}
+.sig{border-bottom:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.sig:last-child{border-bottom:none}
+.sig .w{font-family:var(--mono);font-size:11.5px;font-weight:600;text-align:right}
+.sig .nm{font-size:12.5px;color:var(--ink);font-weight:500}
+.sig .dt{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5;white-space:normal}
+.sig .id{font-family:var(--mono);font-size:9.5px;color:var(--ink4);margin-top:3px}
+
+/* ── scan view ───────────────────────────────────────────────────────── */
+.scanwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:1000px){.scanwrap{grid-template-columns:1fr}}
+.drop{border:1px dashed var(--line2);border-radius:5px;padding:26px;text-align:center;color:var(--ink3);font-size:12.5px}
+.drop.hot{border-color:var(--acc);color:var(--acc)}
+.gauge{display:flex;align-items:center;gap:16px;padding:16px}
+.gauge .sc{font-family:var(--mono);font-size:38px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.meter{height:5px;border-radius:3px;background:var(--s3);overflow:hidden;margin:11px 0 0}
+.meter i{display:block;height:100%;border-radius:3px;transition:width .6s ease}
+.advice{display:flex;flex-wrap:wrap;gap:5px;padding:0 16px 14px}
+
+/* ── search ──────────────────────────────────────────────────────────── */
+.search{position:relative;flex:1;max-width:280px}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;
+  color:var(--ink4);pointer-events:none}
+.search input{height:27px;padding:0 26px 0 27px;font-size:12px;border-radius:4px}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--ink4);
+  font-size:15px;line-height:1;padding:2px 4px;display:none}
+.search.has .clr{display:block}
+.search .clr:hover{color:var(--ink)}
+mark{background:var(--acc-bg);color:var(--acc);border-radius:2px;padding:0 1px}
+
+/* ── toasts ──────────────────────────────────────────────────────────── */
+#toasts{position:fixed;right:14px;bottom:14px;z-index:80;display:flex;flex-direction:column;gap:7px;
+  pointer-events:none}
+.toast{display:flex;align-items:center;gap:8px;background:var(--s3);border:1px solid var(--line2);
+  border-left:2px solid var(--acc);border-radius:4px;padding:9px 13px;font-size:12.5px;color:var(--ink);
+  box-shadow:0 12px 30px -12px #000;animation:tin .18s ease}
+.toast.ok{border-left-color:var(--low)} .toast.bad{border-left-color:var(--crit)}
+.toast.out{animation:tout .2s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(6px)}}
+
+/* ── loading skeleton ────────────────────────────────────────────────── */
+.sk{border-radius:4px;background:linear-gradient(90deg,var(--s2) 25%,var(--s3) 37%,var(--s2) 63%);
+  background-size:400% 100%;animation:shim 1.3s ease infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ── shortcuts overlay ───────────────────────────────────────────────── */
+#keys{position:fixed;inset:0;z-index:70;background:rgba(6,9,13,.72);display:none;place-items:center;padding:20px}
+#keys.on{display:grid}
+#keys .box{background:var(--s1);border:1px solid var(--line2);border-radius:6px;width:min(420px,94vw);
+  box-shadow:0 30px 70px -24px #000}
+#keys .box h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);padding:0 15px;height:38px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#keys .box h3 .x{margin-left:auto;color:var(--ink4);font-size:18px;line-height:1}
+#keys dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;padding:15px;align-items:center}
+#keys dt{display:flex;gap:4px}
+#keys dd{font-size:12.5px;color:var(--ink2)}
+kbd{font-family:var(--mono);font-size:10.5px;background:var(--s3);border:1px solid var(--line2);
+  border-bottom-width:2px;border-radius:3px;padding:2px 6px;color:var(--ink);min-width:20px;text-align:center}
+
+/* ── skip link ───────────────────────────────────────────────────────── */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--acc);color:#04101F;
+  padding:8px 14px;border-radius:0 0 4px 0;font-weight:600;font-size:12.5px}
+.skip:focus{left:0}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#scroll">Skip to content</a>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="7" width="26" height="18" rx="3" stroke="#232F3C" stroke-width="1.8"/>
+        <path d="M4.5 9.5 16 18l11.5-8.5" stroke="#232F3C" stroke-width="1.8"/>
+        <path d="M9 16h9" stroke="#5B8CFF" stroke-width="2"/><path d="m15 13 3 3-3 3" stroke="#5B8CFF" stroke-width="2"/>
+        <circle cx="24.5" cy="21.5" r="5" fill="#080B10" stroke="#34D399" stroke-width="1.8"/>
+        <path d="m22.3 21.6 1.6 1.6 3-3.2" stroke="#34D399" stroke-width="1.8"/>
+      </svg>
+      <h1>Mail<em>Flow</em></h1>
+    </div>
+    <div class="org"><div class="n" id="orgName">—</div><div class="d" id="orgMeta">—</div></div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="foot">
+      <div><span class="led"></span><span id="engineTxt">ENGINE —</span></div>
+      <div><span class="led"></span><span>NO MAILBOX ACCESS</span></div>
+      <button id="btnKeys" class="lbl" style="text-align:left;letter-spacing:.04em">SHORTCUTS &nbsp;<kbd>?</kbd></button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <h2 id="vTitle">Overview</h2><div class="crumb" id="vCrumb"></div>
+      <div class="sp"></div>
+      <button class="btn" id="btnReset">RESET DEMO</button>
+      <button class="btn pri" id="btnScanNav">SCAN AN EMAIL</button>
+    </header>
+    <div class="scroll" id="scroll" tabindex="-1">
+      <section class="view on" id="v-overview"><div class="pad" id="c-overview"></div></section>
+      <section class="view" id="v-events"><div class="pad" id="c-events"></div></section>
+      <section class="view" id="v-incidents"><div class="pad" id="c-incidents"></div></section>
+      <section class="view" id="v-campaigns"><div class="pad" id="c-campaigns"></div></section>
+      <section class="view" id="v-people"><div class="pad" id="c-people"></div></section>
+      <section class="view" id="v-scan"><div class="pad" id="c-scan"></div></section>
+      <section class="view" id="v-policy"><div class="pad" id="c-policy"></div></section>
+    </div>
+  </main>
+</div>
+<div id="drawer">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="drawerHd" tabindex="-1">
+    <div class="hd" id="drawerHd"></div><div class="in" id="drawerIn"></div>
+  </div>
+</div>
+
+<div id="keys">
+  <div class="box" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" tabindex="-1">
+    <h3>Keyboard shortcuts<button class="x" aria-label="Close">×</button></h3>
+    <dl>
+      <dt><kbd>1</kbd>…<kbd>7</kbd></dt><dd>Jump to a section</dd>
+      <dt><kbd>/</kbd></dt><dd>Search events</dd>
+      <dt><kbd>S</kbd></dt><dd>Scan an email</dd>
+      <dt><kbd>R</kbd></dt><dd>Refresh telemetry</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close drawer or dialog</dd>
+      <dt><kbd>?</kbd></dt><dd>This list</dd>
+    </dl>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="true"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

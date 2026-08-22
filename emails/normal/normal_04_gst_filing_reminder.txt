@@ -1,0 +1,14 @@
+From: GSTN <donotreply@gst.gov.in>
+To: compliance@demoorg.in
+Subject: GSTR-3B filing due on 20th
+Date: Fri, 21 Aug 2026 08:00:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear Taxpayer,
+
+This is a reminder that the GSTR-3B return for the current tax period is due on the 20th.
+Late filing will attract interest and statutory late fees as per the GST Act.
+Please log in to the official portal to complete your filing:
+https://www.gst.gov.in/returns
+
+Goods and Services Tax Network

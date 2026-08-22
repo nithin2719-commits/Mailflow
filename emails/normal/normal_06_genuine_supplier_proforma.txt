@@ -1,0 +1,18 @@
+From: Coimbatore Dyes <accounts@cbedyes.co.in>
+To: arun@demoorg.in
+Subject: RE: October dye consignment
+Date: Fri, 21 Aug 2026 10:30:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+References: <abc123@cbedyes.co.in>
+
+Dear Arun,
+
+As discussed on our phone call today, sharing the proforma invoice for the dye batch.
+The total amount comes to Rs. 91,200.
+Bank details are unchanged from last time:
+Bank: ICICI Bank
+A/c No: XXXX8830
+IFSC: ICIC0000031
+
+Regards,
+Coimbatore Dyes Accounts

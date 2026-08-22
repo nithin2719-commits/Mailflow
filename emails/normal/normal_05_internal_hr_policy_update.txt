@@ -1,0 +1,15 @@
+From: Meena Rajan <meena@demoorg.in>
+To: all@demoorg.in
+Subject: Diwali advance policy - draft for approval
+Date: Fri, 21 Aug 2026 11:00:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Hi all,
+
+Attaching the draft festival advance policy for the upcoming season.
+Eligibility criteria remains at 12 months of continuous service, and the ceiling is raised to one month gross salary.
+Please review and send your feedback before Friday.
+
+Best regards,
+Meena Rajan
+HR & Administration

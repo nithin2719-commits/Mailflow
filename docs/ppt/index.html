@@ -1,0 +1,396 @@
+<title>MailFlow Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   MAILFLOW — 8 slides, light
+   Light decks need their own discipline: severity colours darken so they
+   stay legible on white, borders do the work shadows do on dark, and the
+   accent is used once per slide, never as decoration.
+   Fixed 1280×720 stage, scaled to fit. Same on laptop, projector, PDF.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#FFFFFF; --s1:#F7F9FC; --s2:#EEF2F8; --line:#E4EAF2; --line2:#CBD5E1;
+  --ink:#0F172A; --ink2:#4A5568; --ink3:#7C8A9C;
+  --brand:#3B5BDB; --brand-bg:#EEF2FF; --brand-line:#C7D2FE;
+  --low:#15803D; --low-bg:#F0FDF4;
+  --med:#B45309; --high:#C2410C;
+  --crit:#DC2626; --crit-bg:#FEF2F2; --crit-line:#FECACA;
+  --disp:"Manrope",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#DDE3EC;overflow:hidden}
+body{font-family:var(--disp);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center;
+  box-shadow:0 24px 70px -24px rgba(15,23,42,.35)}
+.slide{position:absolute;inset:0;background:var(--bg);padding:60px 68px 54px;display:none;flex-direction:column}
+.slide.on{display:flex}
+
+.eb{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brand);font-weight:600;margin-bottom:18px}
+h1{font-size:70px;font-weight:800;letter-spacing:-.038em;line-height:1.02}
+h2{font-size:43px;font-weight:700;letter-spacing:-.028em;line-height:1.08}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.lede{font-size:20px;color:var(--ink2);line-height:1.5;font-weight:500;max-width:58ch}
+.lede b{color:var(--ink);font-weight:700}
+.mono{font-family:var(--mono)}
+
+.foot{position:absolute;left:68px;right:68px;bottom:24px;display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:10px;color:#A3AEBD;letter-spacing:.16em}
+.foot .bar{flex:1;height:1px;background:var(--line)}
+#prog{position:absolute;left:0;top:0;height:3px;background:var(--brand);transition:width .3s ease;z-index:5}
+
+.mark{display:flex;align-items:center;gap:12px}
+.mark svg{width:36px;height:36px}
+.mark b{font-size:25px;font-weight:800;letter-spacing:-.015em}
+.mark b em{font-style:normal;color:var(--brand)}
+.tag{display:inline-flex;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  padding:6px 12px;border-radius:5px;background:var(--s2);color:var(--ink2)}
+.tag.b{background:var(--brand-bg);color:var(--brand)}
+
+/* ── 2 · the number ───────────────────────────────────────────────── */
+.hero-n{font-size:142px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--crit)}
+.hero-c{font-size:23px;color:var(--ink2);margin-top:16px;font-weight:600}
+.mini{display:flex;gap:50px;margin-top:auto;padding-top:24px;border-top:1px solid var(--line)}
+.mini .v{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.mini .k{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:7px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── 3 · three gaps ───────────────────────────────────────────────── */
+.gaps{display:grid;grid-template-columns:repeat(3,1fr)}
+.gap{padding:0 30px}
+.gap:first-child{padding-left:0} .gap:last-child{padding-right:0}
+.gap + .gap{border-left:1px solid var(--line)}
+.gap .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;margin-bottom:15px;font-weight:600}
+.gap h3{font-size:25px;font-weight:700;letter-spacing:-.022em;line-height:1.16;margin-bottom:13px}
+.gap p{font-size:16.5px;color:var(--ink2);line-height:1.5;font-weight:500}
+
+/* ── 4 · pipeline ─────────────────────────────────────────────────── */
+.band{display:grid;grid-template-columns:1fr 3fr 1fr;gap:15px;margin-bottom:13px}
+.band > div{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  text-align:center;padding:8px 0;border-radius:7px;color:var(--ink3);background:var(--s1);
+  border:1px solid var(--line);font-weight:600}
+.band .mid{color:var(--brand);background:var(--brand-bg);border-color:var(--brand-line)}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.st{background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:22px 19px;position:relative}
+.st::after{content:"";position:absolute;right:-11px;top:50%;width:7px;height:7px;z-index:2;
+  border-top:2px solid var(--line2);border-right:2px solid var(--line2);transform:translateY(-50%) rotate(45deg)}
+.st:last-child::after{display:none}
+.st .n{font-family:var(--mono);font-size:11.5px;color:var(--brand);letter-spacing:.16em;margin-bottom:13px;font-weight:600}
+.st h3{font-family:var(--mono);font-size:18px;font-weight:600;letter-spacing:.05em;margin-bottom:11px}
+.st p{font-size:15px;color:var(--ink2);line-height:1.45;font-weight:500}
+.st.last{border-color:#BBF7D0;background:var(--low-bg)}
+.st.last .n{color:var(--low)}
+
+/* ── 5 · architecture ─────────────────────────────────────────────── */
+.node{background:var(--s1);border:1px solid var(--line2);border-radius:9px;padding:13px 15px;text-align:center}
+.node .t{font-size:15px;font-weight:700;line-height:1.25}
+.node .d{font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:4px;letter-spacing:.06em}
+.node.b{border-color:var(--brand-line);background:var(--brand-bg)}
+.node.b .t{color:var(--brand)}
+.node.core{background:var(--ink);border-color:var(--ink)}
+.node.core .t{color:#fff;font-size:17px}
+.node.core .d{color:#94A3B8}
+.node.ok{border-color:#BBF7D0;background:var(--low-bg)} .node.ok .t{color:var(--low)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.down{display:grid;place-items:center;padding:9px 0;color:var(--line2)}
+.down svg{width:19px;height:19px}
+
+/* ── 6 · features ─────────────────────────────────────────────────── */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f{background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:20px 21px}
+.f .h{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.f .ic{width:32px;height:32px;border-radius:8px;background:var(--brand-bg);display:grid;place-items:center;flex:none}
+.f .ic svg{width:16px;height:16px;color:var(--brand)}
+.f h3{font-size:17.5px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.f p{font-size:14.5px;color:var(--ink2);line-height:1.5;font-weight:500}
+.f.hi{border-color:var(--crit-line);background:var(--crit-bg)}
+.f.hi .ic{background:#FEE2E2} .f.hi .ic svg{color:var(--crit)}
+
+/* ── 7 · ledger diff ──────────────────────────────────────────────── */
+.diff{display:grid;grid-template-columns:1fr 60px 1fr;background:var(--bg);
+  border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.diff .sd{padding:28px 32px}
+.diff .sd.bad{background:var(--crit-bg)}
+.diff .ar{display:grid;place-items:center;color:var(--crit);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.diff .ar svg{width:21px;height:21px}
+.diff h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:19px;font-weight:600}
+.diff .bad h4{color:var(--crit)}
+.diff .row{margin-bottom:15px} .diff .row:last-child{margin-bottom:0}
+.diff dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#94A3B8}
+.diff dd{font-family:var(--mono);font-size:21px;margin-top:5px;font-weight:600}
+.diff .bad dd.ch{color:var(--crit)}
+.verdict{display:flex;align-items:center;gap:18px;margin-top:20px;padding:17px 24px;
+  background:var(--crit-bg);border:1px solid var(--crit-line);border-radius:11px}
+.verdict .sc{font-size:42px;font-weight:800;color:var(--crit);letter-spacing:-.03em;line-height:1}
+.verdict .tx{font-size:17.5px;color:var(--ink2);font-weight:500}
+.verdict .tx b{color:var(--ink);font-weight:700}
+
+/* ── 8 · close ────────────────────────────────────────────────────── */
+.close .l{font-size:50px;font-weight:800;letter-spacing:-.033em;line-height:1.15}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;display:block}
+  #deck{width:1280px;height:auto;transform:none!important;box-shadow:none}
+  .slide{position:static;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  #help,#ov,#prog{display:none!important}
+}
+#ov{position:fixed;inset:0;background:rgba(241,245,249,.98);z-index:20;display:none;padding:40px;overflow-y:auto}
+#ov.on{display:block}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px;max-width:1000px;margin:0 auto}
+#ov button{background:#fff;border:1px solid var(--line2);border-radius:9px;padding:15px 17px;text-align:left;
+  cursor:pointer;color:var(--ink2);font-family:var(--disp)}
+#ov button:hover{border-color:var(--brand)}
+#ov button .n{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.12em}
+#ov button .t{font-size:15.5px;font-weight:700;margin-top:6px;color:var(--ink)}
+#help{position:fixed;right:16px;bottom:12px;z-index:10;font-family:var(--mono);font-size:10px;color:#8494A6;letter-spacing:.1em}
+#help kbd{border:1px solid #B6C2D2;border-radius:3px;padding:0 5px;margin:0 1px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="prog"></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 ─ TITLE ────────────────────────────────────────────────────────── -->
+<section class="slide on">
+  <div class="mark">
+    <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="7" width="26" height="18" rx="3" stroke="#CBD5E1" stroke-width="1.9"/>
+      <path d="M4.5 9.5 16 18l11.5-8.5" stroke="#CBD5E1" stroke-width="1.9"/>
+      <path d="M9 16h9" stroke="#3B5BDB" stroke-width="2.2"/><path d="m15 13 3 3-3 3" stroke="#3B5BDB" stroke-width="2.2"/>
+      <circle cx="24.5" cy="21.5" r="5" fill="#fff" stroke="#15803D" stroke-width="1.9"/>
+      <path d="m22.3 21.6 1.6 1.6 3-3.2" stroke="#15803D" stroke-width="1.9"/>
+    </svg>
+    <b>Mail<em>Flow</em></b>
+  </div>
+  <div class="body">
+    <h1>Phishing defence<br>that respects the inbox<br>it protects.</h1>
+    <p class="lede" style="margin-top:30px">Employees scan one email at a time from inside Gmail.
+      Admins get the threat picture. <b>Nobody reads the mailbox.</b></p>
+  </div>
+  <div style="display:flex;gap:10px"><span class="tag b">PS 3 · CYBERSECURITY</span>
+    <span class="tag">AUTONOMOUS PHISHING &amp; FRAUD DEFENCE FOR SMEs</span></div>
+  <div class="foot"><span>MAILFLOW</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 2 ─ PROBLEM ──────────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">The problem</div>
+  <div class="body">
+    <div class="hero-n">₹22,495 cr</div>
+    <div class="hero-c">lost to cyber fraud in India in 2025 — across 28.15 lakh reported cases.</div>
+    <p class="lede" style="margin-top:28px">A 40-person firm faces the same attacks as a bank,
+      with <b>zero security staff</b> and an accounts clerk who acts on whatever arrives before lunch.</p>
+  </div>
+  <div class="mini">
+    <div><div class="v" style="color:var(--high)">10.64L</div><div class="k">UPI fraud cases · FY26</div></div>
+    <div><div class="v" style="color:var(--med)">$3.05bn</div><div class="k">Global BEC losses · 2025</div></div>
+    <div><div class="v" style="color:var(--brand)">60 min</div><div class="k">To freeze a transfer</div></div>
+  </div>
+  <div class="foot"><span>THE PROBLEM</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 3 ─ THE GAP ──────────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">Why nothing today fits</div>
+  <h2>Three gaps. Every SME falls through all of them.</h2>
+  <div class="body">
+    <div class="gaps">
+      <div class="gap"><div class="n" style="color:var(--crit)">01</div>
+        <h3>Filters read the message</h3>
+        <p>A fake invoice from a lookalike domain has no link and no payload. It is delivered — correctly — and the money leaves.</p></div>
+      <div class="gap"><div class="n" style="color:var(--high)">02</div>
+        <h3>Enterprise tools cost enterprise money</h3>
+        <p>Email gateways are priced and staffed for companies with a security team. An SME buys nothing.</p></div>
+      <div class="gap"><div class="n" style="color:var(--med)">03</div>
+        <h3>Monitoring tools read everything</h3>
+        <p>What does work needs permanent access to every mailbox, including every private message. That is a bad trade.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>THE GAP</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 4 ─ PIPELINE ─────────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">How it works</div>
+  <h2>Five steps, start to finish.</h2>
+  <div class="body">
+    <div class="band"><div>On the browser</div><div class="mid">On the shared backend</div><div>Back to both</div></div>
+    <div class="pipe">
+      <div class="st"><div class="n">01</div><h3>SCAN</h3><p>The user picks one email and clicks scan.</p></div>
+      <div class="st"><div class="n">02</div><h3>EXTRACT</h3><p>Pull out sender, links, files and payment details.</p></div>
+      <div class="st"><div class="n">03</div><h3>DETECT</h3><p>Run 19 rule families against those facts.</p></div>
+      <div class="st"><div class="n">04</div><h3>SCORE</h3><p>Combine the weights, pick a risk band.</p></div>
+      <div class="st last"><div class="n">05</div><h3>ACT</h3><p>Warn the user, alert the admin.</p></div>
+    </div>
+    <p class="lede" style="margin-top:28px;max-width:none;text-align:center">
+      Steps 2–4 always run in the same place — which is why <b>the same email always gets the same score</b>.</p>
+  </div>
+  <div class="foot"><span>THE PIPELINE</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 5 ─ ARCHITECTURE ─────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">Architecture</div>
+  <h2>Two clients. One engine. Two kinds of output.</h2>
+  <div class="body" style="justify-content:center">
+    <div class="g4">
+      <div class="node"><div class="t">Gmail message</div><div class="d">LIVE</div></div>
+      <div class="node"><div class="t">Uploaded .eml</div><div class="d">FILE</div></div>
+      <div class="node"><div class="t">Pasted email</div><div class="d">TEXT</div></div>
+      <div class="node"><div class="t">URL &amp; QR code</div><div class="d">LINK / IMAGE</div></div>
+    </div>
+    <div class="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="g2">
+      <div class="node b"><div class="t">Chrome extension</div><div class="d">EMPLOYEE SIDE · SCANS ON DEMAND</div></div>
+      <div class="node"><div class="t">Security console</div><div class="d">ADMIN SIDE · UPLOAD OR REVIEW</div></div>
+    </div>
+    <div class="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="node core" style="padding:16px">
+      <div class="t">MailFlow backend&nbsp; ·&nbsp; extract → detect → score</div>
+      <div class="d" style="margin-top:5px">SELF-HOSTABLE · EMAIL CONTENT IS NEVER STORED · TELEMETRY SPLITS HERE</div></div>
+    <div class="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    <div class="g2">
+      <div class="node ok"><div class="t">Warning for the user</div><div class="d">SCORE · BAND · REASONS · WHAT TO DO NEXT</div></div>
+      <div class="node"><div class="t">Event for the admin</div><div class="d">WHO · HOW SEVERE · WHY — NO CONTENT</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>ARCHITECTURE</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 6 ─ FEATURES ─────────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">Features</div>
+  <h2>Six things it does. 39 signals behind them.</h2>
+  <div class="body">
+    <div class="feat">
+      <div class="f hi"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"/></svg></div>
+        <h3>Vendor ledger check</h3></div>
+        <p>Catches a supplier's bank account being changed — the attack no message filter can see.</p></div>
+      <div class="f"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg></div>
+        <h3>Explainable score</h3></div>
+        <p>Never just "phishing". A 0–100 score built from named checks, each with a plain-English reason.</p></div>
+      <div class="f"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11 15.5 7M8.5 13l7 4"/></svg></div>
+        <h3>Campaign correlation</h3></div>
+        <p>One sender reaching four mailboxes is a campaign, not four incidents — so you warn everyone at once.</p></div>
+      <div class="f"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Consent-based scanning</h3></div>
+        <p>The user starts every scan. No background monitoring, no inbox access, content discarded after scoring.</p></div>
+      <div class="f"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></div>
+        <h3>Exposure per employee</h3></div>
+        <p>Shows who is being targeted hardest — weighted for anyone who can approve a payment.</p></div>
+      <div class="f"><div class="h">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></div>
+        <h3>Self-hosted</h3></div>
+        <p>Runs inside your own network. No third party ever holds a copy of your email.</p></div>
+    </div>
+    <p class="lede" style="margin-top:24px;max-width:none;text-align:center">
+      Measured on a labelled test set — <b>100% precision and recall across 45 cases</b>,
+      of which 20 are deliberately hard clean emails.</p>
+  </div>
+  <div class="foot"><span>FEATURES</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 7 ─ DIFFERENTIATOR ───────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">The differentiator</div>
+  <h2>We check the payment, not just the message.</h2>
+  <div class="body">
+    <div class="diff">
+      <div class="sd"><h4>Account on file · paid 14 times</h4>
+        <div class="row"><dt>Vendor</dt><dd>Sharma Traders</dd></div>
+        <div class="row"><dt>Account</dt><dd>XXXX 1234</dd></div>
+        <div class="row"><dt>Bank</dt><dd>HDFC Bank</dd></div></div>
+      <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="sd bad"><h4>Account in this email</h4>
+        <div class="row"><dt>Vendor</dt><dd>Sharma Traders</dd></div>
+        <div class="row"><dt>Account</dt><dd class="ch">XXXX 9876</dd></div>
+        <div class="row"><dt>Bank</dt><dd class="ch">ICICI Bank</dd></div></div>
+    </div>
+    <div class="verdict"><div class="sc">92</div>
+      <div class="tx">Nothing in this email is malicious — no link, no payload.
+        <b>A filter cannot catch it. The ledger can.</b></div></div>
+  </div>
+  <div class="foot"><span>PAYMENT FRAUD</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+<!-- 8 ─ CLOSE ────────────────────────────────────────────────────────── -->
+<section class="slide">
+  <div class="eb">MailFlow</div>
+  <div class="body close">
+    <div class="l">Protect the user.</div>
+    <div class="l">Explain the threat.</div>
+    <div class="l">Protect the organisation.</div>
+    <div class="l" style="color:var(--brand)">Respect privacy.</div>
+    <p class="lede" style="margin-top:32px;max-width:64ch">Privacy-first and self-hostable — the whole
+      system runs inside your own network, and <b>no third party ever holds a copy of your email.</b></p>
+  </div>
+  <div class="foot"><span>MAILFLOW</span><span class="bar"></span><span class="pg"></span></div>
+</section>
+
+</div></div>
+
+<div id="ov"><div class="g" id="ovG"></div></div>
+<div id="help"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>O</kbd> overview · <kbd>P</kbd> PDF · <kbd>F</kbd> fullscreen</div>
+
+<script>
+'use strict';
+const slides=[...document.querySelectorAll('.slide')];
+const titles=['Title','The problem','The gap','The pipeline','Architecture','Features','Payment fraud','Close'];
+let i=0;
+/* Authored at a fixed 1280×720 so a slide lays out identically on a laptop,
+   a projector and in the PDF export. Scale, never reflow. */
+function fit(){const k=Math.min((innerWidth-40)/1280,(innerHeight-40)/720);
+  document.getElementById('deck').style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+function show(n){
+  i=Math.max(0,Math.min(n,slides.length-1));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+  const pg=slides[i].querySelector('.pg');
+  if(pg)pg.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  // replaceState, not location.hash: a 30-slide run should not leave 30 entries
+  // in the back stack for the presenter to claw through afterwards.
+  history.replaceState(null,'','#'+(i+1));
+}
+addEventListener('keydown',e=>{
+  const ov=document.getElementById('ov');
+  if(e.key==='Escape'){ov.classList.remove('on');return;}
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  else if(e.key.toLowerCase()==='o')ov.classList.toggle('on');
+  else if(e.key.toLowerCase()==='p')print();
+  else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#ov'))return;
+  // Don't advance when the presenter was highlighting a line to talk to.
+  if(String(getSelection()))return;
+  show(i+(e.clientX<innerWidth*.22?-1:1));});
+
+/* Swipe, for presenting off a tablet or phone. */
+let tx=0,ty=0;
+addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1));},{passive:true});
+const g=document.getElementById('ovG');
+titles.forEach((t,n)=>{const b=document.createElement('button');
+  b.innerHTML=`<div class="n">${String(n+1).padStart(2,'0')}</div><div class="t">${t}</div>`;
+  b.onclick=()=>{document.getElementById('ov').classList.remove('on');show(n);};g.appendChild(b);});
+show(Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1));
+</script>

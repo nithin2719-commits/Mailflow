@@ -1,0 +1,23 @@
+From: Ravi Logistics <ops@ravilogistlcs.in>
+Reply-To: ravi.logistics.billing@gmail.com
+To: accounts@demoorg.in
+Subject: RE: October freight settlement - revised account
+Date: Fri, 21 Aug 2026 11:05:00 +0530
+Authentication-Results: spf=fail dkim=none dmarc=fail
+
+Hi,
+
+As discussed, please release the pending freight amount to our revised account.
+Our regular account is under maintenance this week so do not use the old details.
+
+Revised Bank Details:
+Bank Name: Axis Bank
+A/c No: 778899001122
+IFSC: UTIB0002211
+
+Confirm the transfer on our billing portal once done:
+https://ravi-logistics-billing.pages.dev/verify
+
+Kindly do the needful urgently, the driver is waiting for clearance.
+
+Ravi Logistics Billing

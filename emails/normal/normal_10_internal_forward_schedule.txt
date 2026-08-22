@@ -1,0 +1,14 @@
+From: Priya Raman <priya@demoorg.in>
+To: arun@demoorg.in
+Subject: FW: revised despatch schedule
+Date: Fri, 21 Aug 2026 11:35:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+References: <xyz@ravilogistics.in>
+
+Hi Arun,
+
+Forwarding the updated despatch schedule received from Ravi Logistics for your accounting records.
+
+Regards,
+Priya Raman
+Operations Team

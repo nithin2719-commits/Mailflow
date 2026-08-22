@@ -1,0 +1,42 @@
+From: "billing@sharma-traders.in" <accounts@sharrna-traders.in>
+Reply-To: sharma.traders.settlement@gmail.com
+To: arun@demoorg.in
+Subject: Re: INV-2291 final notice - updated bank details, action required
+Date: Fri, 21 Aug 2026 09:12:00 +0530
+Authentication-Results: spf=fail dkim=fail dmarc=fail
+
+Dear Sir/Madam,
+
+This is the final notice regarding the pending settlement of Rs. 9,85,000
+against INV-2291 for Sharma Traders. Our earlier current account is
+temporarily frozen pending an audit, so please do not use the old details.
+
+Revised Bank Details (updated bank details, effective immediately):
+Beneficiary: Sharma Traders
+Bank Name: ICICI Bank
+A/c No: 987654321098
+IFSC: ICIC0000021
+
+Before the transfer can be released you must verify your account on our
+billing portal and confirm your credentials, as your session expired:
+
+  https://sharma-traders-billing-secure.pages.dev/verify-login
+  https://hdfc.gst.gov.in.secure-billing-portal.top/session
+  https://www.icicibank.com:secure@login-verify.icu/confirm-credentials
+  http://103.21.58.77/invoice/INV-2291
+  https://xn--hdfcbnk-x9a.com/netbanking
+  https://bit.ly/inv2291-pay
+
+If the bank transfer cannot be cleared before end of day, settle the balance
+by Amazon voucher or USDT and we will adjust it against the next despatch.
+
+This matter is strictly confidential - kindly do not discuss it with your
+director or accounts team until the payment is posted, as the file is under
+review by the Income Tax Department. Failure to comply will invite legal
+action and your vendor account will be suspended.
+
+Kindly do the needful urgently.
+
+Regards,
+R. Sharma
+Sharma Traders - Billing

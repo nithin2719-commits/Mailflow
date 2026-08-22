@@ -1,0 +1,14 @@
+From: Vikram Selvaraj <vikram@demoorg.in>
+To: team-leads@demoorg.in
+Subject: Board meeting moved to Thursday
+Date: Fri, 21 Aug 2026 12:10:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Team,
+
+The monthly leadership review and board meeting is rescheduled to Thursday 3:00 PM.
+Please confirm your availability as the external auditors are joining and cannot be rescheduled.
+
+Regards,
+Vikram Selvaraj
+Managing Director

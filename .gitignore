@@ -1,0 +1,24 @@
+# editors
+.vscode/
+.idea/
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+*.sqlite3
+
+# node
+node_modules/
+dist/
+build/
+*.log
+
+# env
+.env
+.env.local
+
+# os
+.DS_Store
+Thumbs.db

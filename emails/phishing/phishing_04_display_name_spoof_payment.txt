@@ -1,0 +1,18 @@
+From: "accounts@sharma-traders.in" <billing@mailer-relay.xyz>
+To: accounts@demoorg.in
+Subject: Outstanding payment - verify account to release
+Date: Fri, 21 Aug 2026 09:40:00 +0530
+Authentication-Results: spf=fail dkim=fail dmarc=fail
+
+Dear Customer,
+
+Our records show an outstanding balance on your account. Please clear the
+outstanding amount at the earliest to avoid your account being suspended.
+
+Verify your billing details and release the payment through our secure page:
+https://account-billing-verify.pages.dev/login
+
+This is a final notice. Failure to comply within 24 hours will result in the
+account being permanently locked.
+
+Accounts Team

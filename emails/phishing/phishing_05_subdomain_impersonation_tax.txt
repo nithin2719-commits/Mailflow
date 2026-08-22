@@ -1,0 +1,18 @@
+From: GST Portal <noreply@gstn-alerts.com>
+To: accounts@demoorg.in
+Subject: GSTIN verification pending - filing access will be suspended
+Date: Fri, 21 Aug 2026 09:10:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=fail
+
+Dear Taxpayer,
+
+Verification of your GSTIN is pending. To avoid suspension of your filing access,
+complete verification before end of day today.
+
+Login and confirm your portal credentials here:
+https://gst.gov.in.verify-session.co/login
+
+Failure to verify will result in your filing access being suspended and a penalty
+being applied. This is a final notice, please act now.
+
+GST Network

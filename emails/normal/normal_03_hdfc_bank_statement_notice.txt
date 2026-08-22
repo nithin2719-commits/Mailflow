@@ -1,0 +1,16 @@
+From: HDFC Bank <alerts@hdfcbank.com>
+To: accounts@demoorg.in
+Subject: Account statement for July 2026 is ready
+Date: Fri, 21 Aug 2026 06:00:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Dear Customer,
+
+The monthly statement for your Current Account ending 8814 is now available in NetBanking.
+Please log in directly to your NetBanking portal to view or download it:
+https://netbanking.hdfcbank.com
+
+Security Notice: We never ask for OTP, PIN, password, or CVV over email or SMS.
+
+Yours faithfully,
+HDFC Bank Limited

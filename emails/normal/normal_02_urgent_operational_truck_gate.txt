@@ -1,0 +1,14 @@
+From: Ravi Logistics <ops@ravilogistics.in>
+To: priya@demoorg.in
+Subject: URGENT: truck at gate, need release note today
+Date: Fri, 21 Aug 2026 10:10:00 +0530
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Sir,
+
+The truck is waiting at the warehouse gate since morning. 
+We need the material release note before end of day or demurrage charges will apply from tomorrow. 
+Please do the needful urgently.
+
+Thanks & Regards,
+Ravi Logistics Operations Team

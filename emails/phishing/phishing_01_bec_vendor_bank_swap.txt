@@ -1,0 +1,29 @@
+From: Sharma Traders - Billing <billing@sharrna-traders.in>
+Reply-To: sharmatraders.accounts@gmail.com
+To: accounts@demoorg.in
+Subject: Invoice INV-2291 - updated bank details, action required today
+Date: Fri, 21 Aug 2026 10:15:00 +0530
+Authentication-Results: spf=fail dkim=none dmarc=fail
+
+Dear Sir,
+
+We have shifted our current account due to an internal annual audit.
+Kindly process the pending payment for INV-2291 of Rs. 4,20,000 to our NEW
+account below. Our old account is temporarily frozen so please do not use the
+old details.
+
+Revised Bank Details:
+Beneficiary: Sharma Traders
+Bank Name: ICICI Bank
+A/c No: 987654321098
+IFSC: ICIC0000021
+
+To release the payment you must verify your account on our secure portal:
+https://sharma-traders-payments.pages.dev/verify-login
+
+This is a final notice. Kindly do the needful urgently before 5 PM today - your
+order will be suspended on failure to comply.
+
+Regards,
+R. Sharma
+Sharma Traders

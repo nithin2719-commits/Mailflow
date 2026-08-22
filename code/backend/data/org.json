@@ -1,0 +1,36 @@
+{
+  "org": {
+    "id": "mailflow-demo",
+    "name": "MailFlow Demo Organization",
+    "domain": "demoorg.in",
+    "headcount": 24,
+    "it_staff": 0,
+    "city": "Coimbatore, Tamil Nadu"
+  },
+  "users": [
+    { "id": "u1", "name": "Arun Kumar",     "role": "Accounts",        "email": "arun@demoorg.in",   "payment_authority": true },
+    { "id": "u2", "name": "Priya Raman",    "role": "Operations",      "email": "priya@demoorg.in",  "payment_authority": false },
+    { "id": "u3", "name": "Rahul Menon",    "role": "Sales",           "email": "rahul@demoorg.in",  "payment_authority": false },
+    { "id": "u4", "name": "Meena Rajan",    "role": "HR / Admin",      "email": "meena@demoorg.in",  "payment_authority": false },
+    { "id": "u5", "name": "Vikram Selvaraj","role": "Owner / Director", "email": "vikram@demoorg.in", "payment_authority": true }
+  ],
+  "admin": { "id": "a1", "name": "Security Administrator", "email": "security@demoorg.in" },
+  "vendors": [
+    { "id": "v1", "name": "Sharma Traders", "domain": "sharma-traders.in",
+      "bank": { "name": "HDFC Bank", "account": "XXXX1234", "ifsc": "HDFC0000412" },
+      "invoices_paid": 14, "avg_invoice": 118400, "relationship_months": 31 },
+    { "id": "v2", "name": "Coimbatore Dyes", "domain": "cbedyes.co.in",
+      "bank": { "name": "ICICI Bank", "account": "XXXX8830", "ifsc": "ICIC0000031" },
+      "invoices_paid": 22, "avg_invoice": 74200, "relationship_months": 44 },
+    { "id": "v3", "name": "Ravi Logistics", "domain": "ravilogistics.in",
+      "bank": { "name": "State Bank of India", "account": "XXXX2207", "ifsc": "SBIN0007821" },
+      "invoices_paid": 61, "avg_invoice": 41900, "relationship_months": 52 },
+    { "id": "v4", "name": "Nova Packaging", "domain": "novapack.in",
+      "bank": { "name": "Axis Bank", "account": "XXXX0043", "ifsc": "UTIB0001102" },
+      "invoices_paid": 9, "avg_invoice": 156300, "relationship_months": 14 }
+  ],
+  "known_good_domains": [
+    "demoorg.in", "sharma-traders.in", "cbedyes.co.in", "ravilogistics.in", "novapack.in",
+    "hdfcbank.com", "icicibank.com", "gst.gov.in", "incometax.gov.in", "npci.org.in"
+  ]
+}

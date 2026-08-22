@@ -1,0 +1,18 @@
+From: HDFC Bank Alerts <alerts@hdfc-secure-verify.top>
+To: accounts@demoorg.in
+Subject: Urgent: KYC update pending - account will be suspended today
+Date: Fri, 21 Aug 2026 08:30:00 +0530
+Authentication-Results: spf=softfail dkim=none dmarc=fail
+
+Dear Customer,
+
+This is a final notice. Your KYC update is pending and your account will be
+suspended within 24 hours on failure to comply with the verification.
+
+Verify your account and confirm your credentials here to keep it active:
+https://hdfc-kyc-reverify.pages.dev/login
+
+Action is required today. Failure to comply will result in your account being
+blocked.
+
+HDFC Bank Security Team
