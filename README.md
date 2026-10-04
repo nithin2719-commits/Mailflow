@@ -1,7 +1,50 @@
-# MailFlow — SME Email Shield
+<div align="center">
 
-> **Native Gmail Threat Detection & Heuristic Defense Engine**  
-> Real-time email threat evaluation protecting businesses from Business Email Compromise (BEC), credential harvesting, invoice tampering, quishing, and lookalike domain attacks.
+<img src="assets/banner.png" alt="MailFlow — SME email shield for Gmail" width="100%">
+
+<br>
+
+[![fastapi](https://img.shields.io/badge/backend-FastAPI-0f172a?style=flat-square&logo=fastapi&logoColor=white)](backend/)
+[![chrome](https://img.shields.io/badge/extension-Chrome%20MV3-0f172a?style=flat-square&logo=googlechrome&logoColor=white)](extension/)
+[![latency](https://img.shields.io/badge/scan-%3C50%20ms-0f172a?style=flat-square)](#technical-detection-logic)
+[![deps](https://img.shields.io/badge/dashboard-zero%20dependencies-0f172a?style=flat-square)](dashboard/)
+
+**Native Gmail threat detection and heuristic defense for small businesses.**
+Real-time scoring against Business Email Compromise (BEC), credential harvesting,
+invoice tampering, quishing and lookalike-domain attacks.
+
+[Screenshots](#screenshots) · [Detection pipeline](#detection-pipeline) · [Scoring](#composite-scoring-model) · [Fleet dashboard](#fleet-command-dashboard-sme-admin) · [Quickstart](#quickstart-guide)
+
+</div>
+
+---
+
+## Screenshots
+
+<img src="assets/dashboard-light.png" alt="Fleet Command dashboard with quarantined and watchlisted emails" width="100%">
+
+<p align="center"><sub><b>Fleet Command.</b> Every scanned email across the organisation, scored, classified and quarantined, with one-click restore.</sub></p>
+
+<img src="assets/incident.png" alt="Expanded incident showing the SME security analysis and every triggered signal" width="100%">
+
+<p align="center"><sub><b>Incident drill-down.</b> Each verdict lists the exact phrases and domain features that triggered it.</sub></p>
+
+<table>
+<tr>
+<td width="45%" valign="top"><img src="assets/extension-popup.png" alt="MailFlow extension popup in light and dark themes"></td>
+<td width="55%" valign="top"><img src="assets/api.png" alt="A curl call to the scan API and its scored JSON response"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Extension popup.</b> Server status, quick scans and pre-open interception, in light or dark.</sub></td>
+<td align="center"><sub><b>Scan API.</b> One POST returns the score, tier, action and per-vector evidence.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>Dark mode</b></summary>
+<br>
+<img src="assets/dashboard-dark.png" alt="Fleet Command dashboard in dark mode" width="100%">
+</details>
 
 ---
 
@@ -74,7 +117,7 @@ $$\text{Final Score} = \min(\max(\text{round}(\text{Composite Score}), 0), 100)$
 
 MailFlow includes a standalone, zero-dependency Fleet Command Center dashboard designed for organizational threat analytics, incident triage, and real-time defense monitoring.
 
-* **Multi-Device & LAN Accessible:** Binds to `0.0.0.0:8500` so administrators and judges can access the dashboard from any workstation, laptop, or mobile device on the local network (`http://<HOST_IP>:8500`).
+* **Local by default:** Serves on `localhost:8500`. To reach it from other devices on your LAN, change the bind address in `dashboard/server.py` to `0.0.0.0` and open `http://<HOST_IP>:8500`.
 * **Bidirectional Real-Time Synchronization:** Automatic continuous reconciliation between active extension endpoints, backend threat registries, and the dashboard. Restoring or purging an incident in the dashboard instantly un-quarantines the email in Gmail without desync.
 * **Authentication Gate:** Protected by an administrative session gate (`admin@mailflow` / `1234`).
 * **SME Automated Policy Engine:** Global toggles for executive homoglyph protection, bank account redirection lock, and quishing defense.
@@ -85,6 +128,7 @@ MailFlow includes a standalone, zero-dependency Fleet Command Center dashboard d
 
 ### 1. Start the Backend Server
 ```bash
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt
 ./start_backend.sh
 ```
 *API runs at `http://localhost:8000`.*
@@ -93,11 +137,33 @@ MailFlow includes a standalone, zero-dependency Fleet Command Center dashboard d
 ```bash
 ./start_dashboard.sh
 ```
-*Dashboard runs at `http://localhost:8500` (Open [http://localhost:8500](http://localhost:8500) or `http://<LAN_IP>:8500`).*
+*Dashboard runs at [http://localhost:8500](http://localhost:8500). Sign in with `admin@mailflow` / `1234`.*
 
 ### 3. Load the Chrome Extension
 1. Open Chrome and navigate to `chrome://extensions/`.
 2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and select the `/home/winters/MailFlow/extension` directory.
+3. Click **Load unpacked** and select the `extension/` folder of this repository.
 4. Open [Gmail](https://mail.google.com/), hover over any email row, and click the **MailFlow** shield button to scan.
 
+---
+
+## Project Layout
+
+```
+backend/
+  main.py                 FastAPI app: /api/ping, /api/scan, /api/scan-ping, /api/threats, /api/threats/restore
+  heuristics/             urgency · financial · credentials · lookalike vectors + scoring pipeline
+dashboard/
+  index.html · app.js     Fleet Command admin dashboard (no build step)
+  server.py               static server on localhost:8500
+extension/
+  manifest.json           Chrome MV3 extension
+  content.js · styles.css Gmail inbox integration: scan buttons, shield overlay, MailFlow tab
+  popup.*                 toolbar popup: server status, quick scans, interception toggles
+start_backend.sh          runs the API on localhost:8000
+start_dashboard.sh        runs the dashboard on localhost:8500
+```
+
+## Team
+
+Built by [Mano](https://github.com/mano-rp) and [Nithin](https://github.com/nithin2719-commits).
