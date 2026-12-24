@@ -6,6 +6,7 @@ Identifies psychological pressure, artificial deadlines, service loss threats, a
 import re
 from typing import List, Tuple
 from .base import StepResult
+from .keywords import first_found, lower_for_anchors
 
 URGENCY_PATTERNS: List[Tuple[re.Pattern, int, str]] = [
     # Explicit Urgency & Deadlines
@@ -35,10 +36,12 @@ def evaluate_urgency(subject: str, snippet: str, sender: str = "") -> StepResult
     matched_rules: List[str] = []
     total_score = 0
 
+    # The first match of each rule, as pattern.findall(text)[0] would give it.
+    lowered = lower_for_anchors(text)
     for pattern, weight, rule_desc in URGENCY_PATTERNS:
-        matches = pattern.findall(text)
-        if matches:
-            matched_rules.append(f"{rule_desc} (matched: '{matches[0]}')")
+        found = first_found(pattern, text, lowered)
+        if found is not None:
+            matched_rules.append(f"{rule_desc} (matched: '{found}')")
             total_score += weight
 
     clamped_score = min(float(total_score), 65.0)
@@ -51,7 +54,6 @@ def evaluate_urgency(subject: str, snippet: str, sender: str = "") -> StepResult
     return StepResult(
         step_name="Urgency & Coercion Check",
         score=clamped_score,
-        weight=1.1,
         matched_rules=matched_rules,
         description=description,
     )

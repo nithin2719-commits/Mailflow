@@ -6,6 +6,7 @@ Detects password harvesting lures, fake 2FA, mailbox quota phishing, IT helpdesk
 import re
 from typing import List, Tuple
 from .base import StepResult
+from .keywords import first_found, lower_for_anchors
 
 CREDENTIAL_PATTERNS: List[Tuple[re.Pattern, int, str]] = [
     # Mailbox Quota & Storage Phishing
@@ -31,7 +32,12 @@ CREDENTIAL_PATTERNS: List[Tuple[re.Pattern, int, str]] = [
 
     # Malicious Attachment & Macro Execution Lures
     (re.compile(r"\b(enable\s+(?:macros|content|editing)\s+to\s+view|attachment\s+is\s+encrypted|password\s+for\s+the\s+zip\s+is)\b", re.I), 50, "Malicious Macro / Password-Protected Payload Lure"),
-    (re.compile(r"\b\.(?:html?|iso|img|vbs|hta|scr|exe)\s+attachment\b", re.I), 50, "High-Risk Executable / HTML Attachment Phishing"),
+    # No leading \b before the dot: a word boundary needs a word char on one
+    # side, but a bare ".iso attachment" has whitespace on both sides of the
+    # dot, so \b\. only ever matched when a filename preceded the extension
+    # (e.g. "invoice.iso attachment"). The trailing "\s+attachment\b" already
+    # keeps this specific enough without it.
+    (re.compile(r"\.(?:html?|iso|img|vbs|hta|scr|exe)\s+attachment\b", re.I), 50, "High-Risk Executable / HTML Attachment Phishing"),
 ]
 
 
@@ -46,10 +52,12 @@ def evaluate_credentials(subject: str, snippet: str, sender: str = "") -> StepRe
     matched_rules: List[str] = []
     total_score = 0
 
+    # The first match of each rule, as pattern.findall(text)[0] would give it.
+    lowered = lower_for_anchors(text)
     for pattern, weight, rule_desc in CREDENTIAL_PATTERNS:
-        matches = pattern.findall(text)
-        if matches:
-            matched_rules.append(f"{rule_desc} (matched: '{matches[0]}')")
+        found = first_found(pattern, text, lowered)
+        if found is not None:
+            matched_rules.append(f"{rule_desc} (matched: '{found}')")
             total_score += weight
 
     clamped_score = min(float(total_score), 85.0)
@@ -62,7 +70,6 @@ def evaluate_credentials(subject: str, snippet: str, sender: str = "") -> StepRe
     return StepResult(
         step_name="Credential Harvesting Check",
         score=clamped_score,
-        weight=1.2,
         matched_rules=matched_rules,
         description=description,
     )
