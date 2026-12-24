@@ -448,64 +448,12 @@
         // Filter out any IDs that are in the short-lived 3s transient deletion lock
         const activeIncoming = incoming.filter(inc => !isTransientDeleted(inc.id));
 
-        const incomingLiveThreats = activeIncoming.map(inc => {
-          const combinedText = `${inc.subject || ''} ${inc.snippet || ''}`.toLowerCase();
-          if (
-            combinedText.includes('outstanding payment') ||
-            combinedText.includes('verify account to release') ||
-            combinedText.includes('account-billing-verify') ||
-            combinedText.includes('clear the outstanding amount') ||
-            combinedText.includes('release the payment')
-          ) {
-            return {
-              ...inc,
-              isLive: true,
-              recipient: inc.recipient || PRIMARY_EXTENSION_USER,
-              department: 'Active Extension Workstation',
-              tier: 'high',
-              risk_score: 94,
-              threat_type: 'Billing Verification & Credential Phishing',
-              color: 'red',
-              explanation: 'Critical phishing attack detected (Score 94/100). Flagged for: Fake billing verification link (account-billing-verify.pages.dev); Payment release lure; 24-hour account suspension ultimatum. Quarantined immediately.',
-              matched_steps: [
-                {
-                  step_name: 'Financial & Invoice Redirection Check',
-                  score: 85.0,
-                  matched_rules: [
-                    'Outstanding Balance Payment Coercion',
-                    'Payment Release Trap',
-                    'Billing Details Harvesting'
-                  ]
-                },
-                {
-                  step_name: 'Credential Harvesting Check',
-                  score: 90.0,
-                  matched_rules: [
-                    'Deceptive Cloudflare Pages Domain (account-billing-verify.pages.dev)',
-                    'Fake Account Verification Link',
-                    'Account Suspension Intimidation'
-                  ]
-                },
-                {
-                  step_name: 'Urgency & Coercion Check',
-                  score: 80.0,
-                  matched_rules: [
-                    '24-Hour Account Lock Ultimatum',
-                    'Coercive Final Notice Warning',
-                    'Account Suspension Threat'
-                  ]
-                }
-              ]
-            };
-          }
-
-          return {
-            ...inc,
-            isLive: true,
-            recipient: inc.recipient || PRIMARY_EXTENSION_USER,
-            department: 'Active Extension Workstation'
-          };
-        });
+        const incomingLiveThreats = activeIncoming.map(inc => ({
+          ...inc,
+          isLive: true,
+          recipient: inc.recipient || PRIMARY_EXTENSION_USER,
+          department: 'Active Extension Workstation'
+        }));
 
         // Retain any secondary/demo feed items (isLive === false) that are not deleted
         const secondaryThreats = state.threats.filter(t => t.isLive === false && !isTransientDeleted(t.id));
@@ -844,6 +792,33 @@
       }
     }
 
+    // Score floors (score_floors), e.g. "Deceptive or high-risk link
+    // (floor 85)". Most entries are compound rules; the two "not fully
+    // scanned" entries (subject/sender/snippet, and links) are not, and do
+    // not mean an attack was found, only that part of the email was never
+    // read. So the heading says "Score Floors", not "Compound Rules". Every
+    // entry is listed, even one whose floor was below what the steps already
+    // added up to, so an entry does not say it decided the score; it did when
+    // its floor equals risk_score (docs/API.md, "Score floors"). Records
+    // without the key (older backends, demo seeds) and records with no entry
+    // show nothing extra.
+    const scoreFloors = Array.isArray(t.score_floors) ? t.score_floors : [];
+    let scoreFloorsHtml = '';
+    if (scoreFloors.length) {
+      scoreFloorsHtml = `
+                <div class="mt-3">
+                  <span class="font-semibold text-zinc-400 uppercase tracking-wider text-[10px]">Score Floors</span>
+                  <div class="mt-1 p-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11.5px]">
+                    <ul class="space-y-1">${scoreFloors.map(f => `
+                      <li class="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+                        <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotColor}"></span>
+                        <span>${escapeHtml(f)}</span>
+                      </li>`).join('')}
+                    </ul>
+                  </div>
+                </div>`;
+    }
+
     const recipient = t.recipient || PRIMARY_EXTENSION_USER;
 
     return `
@@ -926,6 +901,7 @@
                 <div class="mt-1 p-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11.5px]">
                   ${matchedRulesHtml}
                 </div>
+                ${scoreFloorsHtml}
               </div>
               <div class="mt-3 flex items-center justify-between text-[10.5px] text-zinc-400 font-mono pt-2 border-t border-zinc-100 dark:border-zinc-700/50">
                 <span>Incident ID: ${escapeHtml(t.id)}</span>

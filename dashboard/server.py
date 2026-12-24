@@ -1,6 +1,6 @@
 """
 MailFlow SME Admin Dashboard Server
-Lightweight HTTP static file server bound to 0.0.0.0:8500.
+Lightweight HTTP static file server, loopback only, on port 8500.
 """
 
 import http.server
@@ -32,11 +32,15 @@ class DashboardHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
 def run():
     socketserver.TCPServer.allow_reuse_address = True
+    # Loopback only, deliberately. The dashboard renders scanned senders,
+    # subjects and snippets, so binding it to 0.0.0.0 would hand real mail
+    # content to every device on the network. MailFlow stays on the machine
+    # it runs on; widening this is the owner's call, not a convenience tweak.
     with socketserver.TCPServer(("localhost", PORT), DashboardHTTPRequestHandler) as httpd:
         print("=" * 60)
         print("  MailFlow Fleet Command — SME Admin Dashboard")
-        print(f"  Local Access:    http://127.0.0.1:{PORT}")
-        print(f"  LAN Access:      http://0.0.0.0:{PORT}")
+        print(f"  Local Access:      http://localhost:{PORT}")
+        print("  Reachable from:    this machine only (loopback bind)")
         print(f"  Serving Directory: {DIRECTORY}")
         print("  Press [Ctrl+C] to stop server cleanly")
         print("=" * 60)

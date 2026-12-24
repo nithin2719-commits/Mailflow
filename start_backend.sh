@@ -10,8 +10,6 @@ VENV_DIR=""
 
 if [ -n "$VIRTUAL_ENV" ] && [ -x "$VIRTUAL_ENV/bin/python" ]; then
   VENV_DIR="$VIRTUAL_ENV"
-elif [ -d "/home/winters/CTFs/InCTF/venv" ] && [ -x "/home/winters/CTFs/InCTF/venv/bin/python" ]; then
-  VENV_DIR="/home/winters/CTFs/InCTF/venv"
 elif [ -d "$ROOT_DIR/.venv" ] && [ -x "$ROOT_DIR/.venv/bin/python" ]; then
   VENV_DIR="$ROOT_DIR/.venv"
 elif [ -d "$ROOT_DIR/backend/.venv" ] && [ -x "$ROOT_DIR/backend/.venv/bin/python" ]; then

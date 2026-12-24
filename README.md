@@ -90,7 +90,7 @@ When an email is scanned, its sender, subject, and preview snippet are evaluated
 
 ## Composite Scoring Model
 
-$$\text{Composite Score} = \text{Primary Vector Score} + \left( \sum \text{Secondary Vector Scores} \times 0.20 \right)$$
+$$\text{Composite Score} = \text{Primary Vector Score} + \left( \sum \text{Secondary Vector Scores} \times 0.25 \right)$$
 
 $$\text{Final Score} = \min(\max(\text{round}(\text{Composite Score}), 0), 100)$$
 
@@ -117,9 +117,9 @@ $$\text{Final Score} = \min(\max(\text{round}(\text{Composite Score}), 0), 100)$
 
 MailFlow includes a standalone, zero-dependency Fleet Command Center dashboard designed for organizational threat analytics, incident triage, and real-time defense monitoring.
 
-* **Local by default:** Serves on `localhost:8500`. To reach it from other devices on your LAN, change the bind address in `dashboard/server.py` to `0.0.0.0` and open `http://<HOST_IP>:8500`.
+* **Local only:** Binds to loopback on port `8500` (`http://localhost:8500`). The console shows senders, subjects and snippets of scanned emails, so it is not offered to the network.
 * **Bidirectional Real-Time Synchronization:** Automatic continuous reconciliation between active extension endpoints, backend threat registries, and the dashboard. Restoring or purging an incident in the dashboard instantly un-quarantines the email in Gmail without desync.
-* **Authentication Gate:** Protected by an administrative session gate (`admin@mailflow` / `1234`).
+* **Login screen, not a security boundary:** `admin@mailflow` / `1234` is a constant in the page. What protects the console is that it only listens on this computer.
 * **SME Automated Policy Engine:** Global toggles for executive homoglyph protection, bank account redirection lock, and quishing defense.
 
 ---
